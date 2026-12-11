@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -18,6 +19,7 @@ public class SubMenu : MonoBehaviour
             TMP_Text menuName = child.GetComponent<TMP_Text>();
             menuName.text = "Sub Menu";
         }
+
     }
     void OnEnable() 
     {
@@ -42,12 +44,14 @@ public class SubMenu : MonoBehaviour
     }
     public void Reload()
     {
+        PlayerShootInput.canPause = false;
         PlayerShootInput.SetPause(false);
         loadScreen.SetLoadScene(SceneManager.GetActiveScene().name);
     }
 
     public async void UnDeath()
     {
+        PlayerShootInput.canPause = false;
         PlayerShootInput.SetPause(true);
         UploadStateMenu(true);
         EventSystem.current.SetSelectedGameObject(newButton);    

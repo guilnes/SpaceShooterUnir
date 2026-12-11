@@ -20,6 +20,7 @@ public class Attribute : MonoBehaviour
 
     void Awake()
     {
+        score = 0;
         if(shield.activeSelf)
             shield.SetActive(false);
     }

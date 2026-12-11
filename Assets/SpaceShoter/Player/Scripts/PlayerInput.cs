@@ -28,6 +28,7 @@ public class PlayerShootInput : MonoBehaviour
     bool isSpeed;
 
     public static bool isPausedGame {get; private set;}
+    public static bool canPause;
 
     public static event Action<bool> OnPausedChanged;
 
@@ -36,6 +37,10 @@ public class PlayerShootInput : MonoBehaviour
     {
         rb2D = GetComponent<Rigidbody2D>();   
         speedAttack = .5f;
+
+        isPausedGame = false;
+        Time.timeScale = 1f;
+        canPause = true;
     }
 
     void OnEnable()
@@ -99,6 +104,7 @@ public class PlayerShootInput : MonoBehaviour
     }
     private void OnPause(InputAction.CallbackContext ctx)
     {
+        if(!canPause) return;
         SetPause(!isPausedGame);
         
     }

@@ -19,7 +19,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private List<GameObject> dropPrefab;
     [SerializeField] private Transform spawmer;
 
-
+    private bool isDead = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -35,6 +35,8 @@ public class Enemy : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
+        if (isDead) return;
+
         if (collision.gameObject.CompareTag("Shot"))
         {
             Attribute.AddScore(1);
@@ -58,10 +60,11 @@ public class Enemy : MonoBehaviour
     }
     void OnCollisionEnter2D(Collision2D collision)
     {
+        if (isDead) return;
+
         Attribute att = collision.gameObject.GetComponent<Attribute>();
         if (att == null) return;
         att.TakeDamage(1);
-        Droping();
         Destroy(gameObject);
 
     }
@@ -70,7 +73,7 @@ public class Enemy : MonoBehaviour
     {
         if (Attribute.score > 0 && Attribute.score % 5 == 0)
         {
-            int idBuff = Random.Range(0, 3);
+            int idBuff = Random.Range(0, 4);
 
             if (idBuff > 2) return;
             switch (idBuff)

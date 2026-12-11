@@ -5,18 +5,23 @@ using UnityEditor;
 
 public class MainMenu : MonoBehaviour
 {
+    [SerializeField] private GameObject salir;
     private LoadScreen loadScreen;
 
+    void Awake()
+    {
+#if UNITY_WEBGL
+        salir.SetActive(false);
+#endif
+    }
     void Start()
     {
         loadScreen = GetComponent<LoadScreen>();
     }
     public async void LoadScene(string sceneName)
     {
-    if(FindFirstObjectByType<PlayerShootInput>() != null)
-        {
-            PlayerShootInput.SetPause(false);
-        }
+        Time.timeScale = 1f;
+        PlayerShootInput.SetPause(false);
         await Awaitable.WaitForSecondsAsync(.2f);
             
         loadScreen.SetLoadScene(sceneName);
